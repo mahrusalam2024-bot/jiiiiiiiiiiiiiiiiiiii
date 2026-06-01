@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffc0cb" />
+  <meta name="description" content="A special love message for you" />
+  <title>For You, Chubby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true"></div>
+  <div id="welcome" class="overlay welcome-overlay" role="dialog" aria-labelledby="welcome-title" aria-modal="true">
+    <div class="welcome-card pop-in">
+      <span class="welcome-deco-top">✨ 🎀 ✨</span>
+      <img src="assets/welcome-banner.jpg" alt="Welcome" class="welcome-banner" />
+      <h1 id="welcome-title" class="welcome-title">Welcome, beautiful</h1>
+      <div class="welcome-divider"></div>
+      <p class="welcome-sub">Something special is waiting for you...</p>
+      <button type="button" id="btn-enter" class="btn btn-primary" onclick="enterSite()">Step inside ✨</button>
+      <p class="welcome-footer-note">Your surprise is ready 💕</p>
+    </div>
+  </div>
+  <main id="app" class="app hidden">
+    <section id="scene" class="scene">
+      <div class="scene-bg"></div>
+      <div class="scene-content">
+        <div class="nameplate-wrap float-idle">
+          <img src="assets/welcome-banner.jpg" alt="" class="nameplate-img" id="nameplate-img" />
+          <div class="nameplate-text" id="nameplate-text">
+            <span class="nameplate-label">Made with love for</span>
+            <span class="nameplate-names" id="display-names">you</span>
+          </div>
+        </div>
+        <form id="love-form" class="love-form card pop-in-delay" novalidate>
+          <h2 class="form-title">Tell me who you are</h2>
+          <div class="field">
+            <label for="her-name">Your name</label>
+            <input type="text" id="her-name" name="her-name" placeholder="Your beautiful name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="soulmate">Your soulmate</label>
+            <input type="text" id="soulmate" name="soulmate" placeholder="Who holds your heart?" required />
+          </div>
+          <p id="form-error" class="form-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary">Unlock my surprise</button>
+        </form>
+        <div id="gift-section" class="gift-section hidden">
+          <p class="gift-hint" id="gift-hint">Tap the gift box...</p>
+          <button type="button" id="gift-box" class="gift-box" aria-label="Open your gift">
+            <div class="gift-box-inner">
+              <div class="cube-body">
+                <div class="face front"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+                <div class="face back"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+                <div class="face right"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+                <div class="face left"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+              </div>
+              <div class="cube-lid" id="gift-lid">
+                <div class="face front"><div class="ribbon-v"></div></div>
+                <div class="face back"><div class="ribbon-v"></div></div>
+                <div class="face right"><div class="ribbon-v"></div></div>
+                <div class="face left"><div class="ribbon-v"></div></div>
+                <div class="face top">
+                  <div class="ribbon-v"></div><div class="ribbon-h"></div>
+                  <div class="gift-bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                    <div class="bow-center"></div>
+                  </div>
+                </div>
+                <div class="face bottom"></div>
+              </div>
+            </div>
+            <div class="gift-shadow"></div>
+          </button>
+          <div id="confetti" class="confetti" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <section id="reveal" class="reveal hidden" aria-hidden="true">
+      <div id="reveal-bg-floats" class="reveal-bg-floats" aria-hidden="true"></div>
+      <div class="reveal-inner">
+
+        <!-- Header -->
+        <div class="reveal-header stagger-0">
+          <span class="reveal-ribbon-emoji">🎀</span>
+          <h2 class="reveal-title">For you, <span id="reveal-name">love</span> 💕</h2>
+          <p class="reveal-tagline">my favourite person in the whole world</p>
+        </div>
+
+        <!-- Photo Gallery - Polaroid style -->
+        <div class="gallery-card card stagger-1">
+          <div class="section-header-row">
+            <span>📸</span>
+            <h3>Our little memories</h3>
+          </div>
+          <div id="photo-gallery" class="photo-gallery"></div>
+        </div>
+
+        <!-- Reasons I love you -->
+        <div class="reasons-card card stagger-2">
+          <div class="section-header-row">
+            <span>💝</span>
+            <h3>Why I love you</h3>
+          </div>
+          <div class="reasons-grid">
+            <div class="reason-item"><span class="reason-icon">🌸</span><p>Your laugh is my favourite sound in the world</p></div>
+            <div class="reason-item"><span class="reason-icon">✨</span><p>You make ordinary days feel magical</p></div>
+            <div class="reason-item"><span class="reason-icon">🦋</span><p>The way your eyes light up when excited</p></div>
+            <div class="reason-item"><span class="reason-icon">🌙</span><p>You're my safe place, always</p></div>
+            <div class="reason-item"><span class="reason-icon">🍓</span><p>How adorably silly you are without even trying</p></div>
+            <div class="reason-item"><span class="reason-icon">💫</span><p>Everything is better when you're around</p></div>
+          </div>
+        </div>
+
+        <!-- Love Letter - no code! -->
+        <article class="letter card stagger-3">
+          <div class="letter-top-bar"></div>
+          <div class="letter-envelope-icon">💌</div>
+          <h3>A letter from Kannu</h3>
+          <div class="letter-body">
+            <p class="letter-greeting">My dearest <span id="letter-name">you</span>,</p>
+            <p>Every day with you feels like the softest shade of pink — warm, silly, and impossible to forget. You make ordinary moments feel like little celebrations, and I am so lucky you chose me.</p>
+            <p>I made this tiny world just for you: your smile in every photo, flowers that never wilt, and words I mean with my whole heart.</p>
+            <p>You are my chubby, my comfort, my home. Not because of any word, but because of who you are. Thank you for being mine, every single day.</p>
+            <p class="letter-sign">Forever yours,<br /><strong>Kannu 💕</strong></p>
+          </div>
+        </article>
+
+        <!-- Bottom row -->
+        <div class="reveal-bottom-row" aria-hidden="true">
+          <span>💕</span><span>🌸</span><span>💖</span><span>✨</span><span>💗</span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
